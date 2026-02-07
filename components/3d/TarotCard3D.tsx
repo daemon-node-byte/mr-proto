@@ -7,6 +7,7 @@ import { useSpring } from '@react-spring/three';
 import * as THREE from 'three';
 import { TextureLoader } from 'three';
 import { TarotCard } from '@/types';
+import { CARD_WIDTH, CARD_HEIGHT, TAROT_IMAGE_PATH, CARD_BACK_IMAGE } from '@/lib/utils/cardUtils';
 
 interface TarotCard3DProps {
   card?: TarotCard;
@@ -20,25 +21,14 @@ interface TarotCard3DProps {
   scale?: number;
 }
 
-// Card dimensions (standard tarot ratio is roughly 2.75 x 4.75 inches)
-const CARD_WIDTH = 1.2;
-const CARD_HEIGHT = 2;
-
-// Base path for tarot card images
-const TAROT_IMAGE_PATH = '/assets/images/tarot-deck';
-
 // Helper function to get card image path from card data
 function getCardImagePath(card: TarotCard): string {
   if (card.arcana === 'major') {
     return `${TAROT_IMAGE_PATH}/major${card.number}.webp`;
   } else {
-    // Minor arcana: suit + number (e.g., cups1.webp, swords10.webp)
     return `${TAROT_IMAGE_PATH}/${card.suit}${card.number}.webp`;
   }
 }
-
-// Card back image path
-const CARD_BACK_IMAGE = `${TAROT_IMAGE_PATH}/card_back.webp`;
 
 export function TarotCard3D({
   card,

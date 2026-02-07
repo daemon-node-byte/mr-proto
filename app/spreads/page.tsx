@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback } from 'react';
-import { useTarotStore, useAllSpreads } from '@/lib/store/tarotStore';
+import { useTarotStore } from '@/lib/store/tarotStore';
 import { Spread, SpreadPosition } from '@/types';
 import { defaultSpreads } from '@/lib/data/spreads';
 import { 
@@ -12,12 +12,10 @@ import {
   Save, 
   X, 
   GripVertical,
-  Sparkles,
   Copy
 } from 'lucide-react';
 
 export default function SpreadsPage() {
-  const spreads = useAllSpreads();
   const customSpreads = useTarotStore((s) => s.customSpreads);
   const addCustomSpread = useTarotStore((s) => s.addCustomSpread);
   const updateCustomSpread = useTarotStore((s) => s.updateCustomSpread);

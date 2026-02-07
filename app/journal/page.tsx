@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { useTarotStore, useReadings, useJournalEntries } from '@/lib/store/tarotStore';
-import { Reading, JournalEntry } from '@/types';
+import { Reading } from '@/types';
 import { 
   BookOpen, 
   Calendar, 
@@ -210,7 +210,7 @@ export default function JournalPage() {
                         {reading.question && (
                           <div>
                             <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">Question</p>
-                            <p className="text-gray-300 italic">"{reading.question}"</p>
+                            <p className="text-gray-300 italic">&ldquo;{reading.question}&rdquo;</p>
                           </div>
                         )}
 
