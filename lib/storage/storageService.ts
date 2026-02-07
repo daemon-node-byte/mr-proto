@@ -162,6 +162,7 @@ class LocalStorageService implements IStorageService {
     const defaultSettings: UserSettings = {
       shuffleStyle: 'swirl',
       allowReversed: true,
+      renderMode: '3d',
       userId: this.userId,
     };
     return this.getItem<UserSettings>(STORAGE_KEYS.SETTINGS, defaultSettings);

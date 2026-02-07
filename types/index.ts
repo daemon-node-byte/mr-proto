@@ -79,10 +79,12 @@ export interface JournalEntry {
 // Settings Types
 
 export type ShuffleStyle = 'riffle' | 'swirl' | 'fan';
+export type RenderMode = '2d' | '3d';
 
 export interface UserSettings {
   shuffleStyle: ShuffleStyle;
   allowReversed: boolean;
+  renderMode: RenderMode;
   userId?: string; // For future multi-user support
 }
 

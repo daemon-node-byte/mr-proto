@@ -6,6 +6,7 @@ import { useTarotStore, useAllSpreads, useCurrentReading } from '@/lib/store/tar
 import { Spread, DrawnCard } from '@/types';
 import { ChevronRight, Sparkles } from 'lucide-react';
 import { SpreadSelector, QuestionPhase, ReadingComplete } from '@/components/reading';
+import { Reading2D } from '@/components/2d';
 import { getCardPosition, getCardRotation, DECK_POSITION } from '@/lib/utils/cardUtils';
 
 // Dynamically import 3D components to avoid SSR issues
@@ -173,33 +174,51 @@ export default function ReadingPage() {
 
       {(phase === 'shuffling' || phase === 'drawing' || phase === 'reading') && spread && (
         <div className="space-y-6">
-          <div className="h-[500px] rounded-2xl overflow-hidden border border-white/10 bg-black/30">
-            <TarotScene 
-              enableOrbit={phase !== 'shuffling'} 
-              cameraPosition={cameraPosition}
-              cameraTarget={cameraTarget}
-            >
-              <ReadingTable>
-                {phase === 'shuffling' ? (
-                  <ShuffleAnimation
-                    style={settings.shuffleStyle}
-                    isShuffling={true}
-                    onComplete={handleShuffleComplete}
-                  />
-                ) : (
-                  <SpreadLayoutWithDeck
-                    spread={spread}
-                    drawnCards={drawnCards}
-                    landedCards={landedCards}
-                    flyingCardIndex={flyingCardIndex}
-                    onDeckClick={handleDeckClick}
-                    onCardLanded={handleCardLanded}
-                    isDrawingPhase={phase === 'drawing'}
-                  />
-                )}
-              </ReadingTable>
-            </TarotScene>
-          </div>
+          {settings.renderMode === '3d' ? (
+            /* 3D Rendering Mode */
+            <div className="h-[500px] rounded-2xl overflow-hidden border border-white/10 bg-black/30">
+              <TarotScene 
+                enableOrbit={phase !== 'shuffling'} 
+                cameraPosition={cameraPosition}
+                cameraTarget={cameraTarget}
+              >
+                <ReadingTable>
+                  {phase === 'shuffling' ? (
+                    <ShuffleAnimation
+                      style={settings.shuffleStyle}
+                      isShuffling={true}
+                      onComplete={handleShuffleComplete}
+                    />
+                  ) : (
+                    <SpreadLayoutWithDeck
+                      spread={spread}
+                      drawnCards={drawnCards}
+                      landedCards={landedCards}
+                      flyingCardIndex={flyingCardIndex}
+                      onDeckClick={handleDeckClick}
+                      onCardLanded={handleCardLanded}
+                      isDrawingPhase={phase === 'drawing'}
+                    />
+                  )}
+                </ReadingTable>
+              </TarotScene>
+            </div>
+          ) : (
+            /* 2D Rendering Mode */
+            <div className="border border-white/10 rounded-2xl overflow-hidden">
+              <Reading2D
+                spread={spread}
+                drawnCards={drawnCards}
+                landedCards={landedCards}
+                flyingCardIndex={flyingCardIndex}
+                onDeckClick={handleDeckClick}
+                onCardLanded={handleCardLanded}
+                isDrawingPhase={phase === 'drawing'}
+                isShuffling={phase === 'shuffling'}
+                onShuffleComplete={handleShuffleComplete}
+              />
+            </div>
+          )}
 
           <div className="flex justify-center gap-4">
             {phase === 'drawing' && (

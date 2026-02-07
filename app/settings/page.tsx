@@ -1,8 +1,8 @@
 'use client';
 
 import { useTarotStore, useSettings } from '@/lib/store/tarotStore';
-import { ShuffleStyle } from '@/types';
-import { Settings, Shuffle, RotateCcw, Check } from 'lucide-react';
+import { ShuffleStyle, RenderMode } from '@/types';
+import { Settings, Shuffle, RotateCcw, Check, Monitor, Box } from 'lucide-react';
 
 const shuffleStyles: { value: ShuffleStyle; label: string; description: string }[] = [
   {
@@ -22,10 +22,26 @@ const shuffleStyles: { value: ShuffleStyle; label: string; description: string }
   },
 ];
 
+const renderModes: { value: RenderMode; label: string; description: string; icon: typeof Monitor }[] = [
+  {
+    value: '3d',
+    label: '3D Mode',
+    description: 'Immersive 3D experience with animated cards and camera movement',
+    icon: Box,
+  },
+  {
+    value: '2d',
+    label: '2D Mode',
+    description: 'Lighter, faster experience with simple card animations',
+    icon: Monitor,
+  },
+];
+
 export default function SettingsPage() {
   const settings = useSettings();
   const setShuffleStyle = useTarotStore((s) => s.setShuffleStyle);
   const toggleReversed = useTarotStore((s) => s.toggleReversed);
+  const setRenderMode = useTarotStore((s) => s.setRenderMode);
 
   return (
     <div className="max-w-2xl mx-auto space-y-8">
@@ -68,6 +84,51 @@ export default function SettingsPage() {
               )}
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* Render Mode */}
+      <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div className="flex items-center gap-3 mb-6">
+          <Box className="h-5 w-5 text-purple-400" />
+          <h2 className="text-lg font-semibold text-white">Display Mode</h2>
+        </div>
+
+        <div className="grid gap-3">
+          {renderModes.map((mode) => {
+            const Icon = mode.icon;
+            return (
+              <button
+                key={mode.value}
+                onClick={() => setRenderMode(mode.value)}
+                className={`
+                  flex items-center justify-between p-4 rounded-xl border transition-all text-left
+                  ${settings.renderMode === mode.value
+                    ? 'border-purple-500 bg-purple-500/10'
+                    : 'border-white/10 bg-white/5 hover:bg-white/10'
+                  }
+                `}
+              >
+                <div className="flex items-center gap-4">
+                  <div className={`
+                    w-10 h-10 rounded-lg flex items-center justify-center
+                    ${settings.renderMode === mode.value ? 'bg-purple-500/30' : 'bg-white/10'}
+                  `}>
+                    <Icon className={`h-5 w-5 ${settings.renderMode === mode.value ? 'text-purple-400' : 'text-gray-400'}`} />
+                  </div>
+                  <div>
+                    <p className="font-medium text-white">{mode.label}</p>
+                    <p className="text-sm text-gray-400">{mode.description}</p>
+                  </div>
+                </div>
+                {settings.renderMode === mode.value && (
+                  <div className="w-6 h-6 rounded-full bg-purple-500 flex items-center justify-center">
+                    <Check className="h-4 w-4 text-white" />
+                  </div>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 

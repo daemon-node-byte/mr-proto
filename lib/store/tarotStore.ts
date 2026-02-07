@@ -7,7 +7,8 @@ import {
   Reading, 
   JournalEntry, 
   UserSettings,
-  ShuffleStyle 
+  ShuffleStyle,
+  RenderMode 
 } from '@/types';
 import { tarotDeck } from '@/lib/data/deck';
 import { defaultSpreads } from '@/lib/data/spreads';
@@ -70,6 +71,7 @@ interface TarotActions {
   updateSettings: (settings: Partial<UserSettings>) => void;
   setShuffleStyle: (style: ShuffleStyle) => void;
   toggleReversed: () => void;
+  setRenderMode: (mode: RenderMode) => void;
 }
 
 type TarotStore = TarotState & TarotActions;
@@ -92,6 +94,7 @@ const generateId = (): string => {
 const defaultSettings: UserSettings = {
   shuffleStyle: 'swirl',
   allowReversed: true,
+  renderMode: '3d',
 };
 
 export const useTarotStore = create<TarotStore>()(
@@ -315,6 +318,12 @@ export const useTarotStore = create<TarotStore>()(
       toggleReversed: () => {
         set({
           settings: { ...get().settings, allowReversed: !get().settings.allowReversed },
+        });
+      },
+
+      setRenderMode: (mode: RenderMode) => {
+        set({
+          settings: { ...get().settings, renderMode: mode },
         });
       },
     }),
